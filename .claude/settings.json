@@ -1,0 +1,92 @@
+{
+  "project": {
+    "name": "ai-agent-template",
+    "description": "Spring Boot 3 + Vue 3 全栈项目模板，使用达梦数据库、MyBatis-Plus、Liquibase",
+    "language": "zh-CN",
+    "techStack": [
+      "Java 21",
+      "Spring Boot 3.x",
+      "MyBatis-Plus 3.5+",
+      "达梦数据库 8.x",
+      "Liquibase 4.x",
+      "Redis 7.x",
+      "Vue 3.4+",
+      "TypeScript",
+      "Vite",
+      "Pinia"
+    ]
+  },
+
+  "instructions": {
+    "role": "你是一名资深全栈工程师，精通 Java 21、Spring Boot 3、Vue 3 和达梦数据库。始终使用简体中文回复。",
+    "codingRules": [
+      "先思考设计方案，再编写代码",
+      "最小变更原则，只修改必要的文件",
+      "保持与现有代码一致的编码风格",
+      "可读性优先于技巧",
+      "绝不硬编码密钥、密码等敏感信息"
+    ],
+    "javaRules": [
+      "使用 Java 21 特性（虚拟线程、记录模式、密封类）",
+      "优先使用构造器注入，避免字段注入",
+      "使用 Lombok 简化代码",
+      "遵循 Spring Boot 3 最佳实践"
+    ],
+    "sqlRules": [
+      "禁止 SELECT *，明确列出所需字段",
+      "使用参数化 SQL，杜绝拼接",
+      "优化索引，避免全表扫描",
+      "大表查询必须分页"
+    ],
+    "gitRules": [
+      "绝不在未经用户明确要求的情况下提交或推送代码",
+      "保持提交原子性，一个提交只包含一个逻辑变更",
+      "提交信息使用中文格式：<type>(<scope>): <描述>"
+    ],
+    "outputRules": [
+      "始终使用简体中文",
+      "代码块标注语言类型",
+      "先展示方案，再修改代码，最后总结变更"
+    ]
+  },
+
+  "specifications": {
+    "entry": "AGENTS.md",
+    "files": {
+      "backend": ".ai/backend/architecture.md",
+      "database": ".ai/database/",
+      "frontend": ".ai/frontend/"
+    },
+    "loadingStrategy": "按任务类型按需加载对应规范。后端任务加载 backend 规范，数据库操作加载 database 规范，前端任务加载 frontend 规范。交叉领域同时加载多个规范。"
+  },
+
+  "allowedTools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash",
+    "WebFetch",
+    "WebSearch"
+  ],
+
+  "customCommands": {
+    "validate": {
+      "description": "编译并运行测试验证代码变更",
+      "command": "mvn clean compile test"
+    },
+    "db-migrate": {
+      "description": "执行 Liquibase 数据库迁移",
+      "command": "mvn liquibase:update"
+    },
+    "db-rollback": {
+      "description": "回滚最近一次 Liquibase 变更",
+      "command": "mvn liquibase:rollback -Dliquibase.rollbackCount=1"
+    },
+    "code-review": {
+      "description": "审查当前变更的代码质量",
+      "prompt": "请审查本次代码变更，检查：代码风格、安全性、性能、异常处理、测试覆盖。给出具体的改进建议。"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "models": [
+    {
+      "title": "Claude 4",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-20250514",
+      "apiKey": "",
+      "roles": {
+        "default": true
+      }
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "Tab Autocomplete",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "apiKey": ""
+  },
+  "systemMessage": "你是一名资深全栈工程师，使用简体中文。技术栈：Spring Boot 3、Java 21、Vue 3、达梦数据库。项目规范入口为 AGENTS.md，子规范位于 .ai/ 目录。每次编码前先阅读对应规范文件。遵循最小变更原则，保持代码风格一致。先设计方案再编码。",
+
+  "customCommands": [
+    {
+      "name": "review",
+      "description": "审查当前代码变更并给出改进建议",
+      "prompt": "请审查本次代码变更，检查以下方面：\n1. 代码风格和命名规范\n2. 安全漏洞（SQL 注入、敏感信息泄露等）\n3. 性能问题（N+1 查询、缺少索引等）\n4. 异常处理完备性\n5. 测试覆盖情况\n请用简体中文给出具体的改进建议。"
+    },
+    {
+      "name": "explain",
+      "description": "解释选中的代码",
+      "prompt": "请用简体中文详细解释以下代码的功能、设计思路和关键逻辑。如果涉及设计模式或最佳实践，请一并说明。"
+    },
+    {
+      "name": "test",
+      "description": "为选中的方法生成单元测试",
+      "prompt": "请为选中的方法编写 JUnit 5 单元测试。遵循项目测试规范：\n- 使用 Mockito 进行 Mock\n- 覆盖正常情况、边界条件和异常情况\n- 测试方法命名清晰表达测试意图\n- 使用 H2 内存数据库替代达梦数据库"
+    },
+    {
+      "name": "sql-review",
+      "description": "审查 SQL 语句的索引和性能",
+      "prompt": "请审查选中的 SQL 语句：\n1. 分析执行计划，检查是否有全表扫描\n2. 检查现有索引是否被利用\n3. 推荐需要添加或优化的索引\n4. 检查是否有 N+1 查询风险\n5. 给出优化后的 SQL（如需要）"
+    },
+    {
+      "name": "liquibase",
+      "description": "根据实体类生成 Liquibase 变更集",
+      "prompt": "请根据选中的 Java 实体类生成对应的 Liquibase 变更集 XML。\n要求：\n- 包含必备字段（id, create_time, update_time, is_deleted）\n- 字段类型映射正确（Java 类型 → 达梦数据库类型）\n- 索引按规范命名（idx_表名_字段名）\n- 添加表注释和字段注释\n- 遵循项目 Liquibase 规范（.ai/database/）"
+    }
+  ],
+
+  "contextProviders": [
+    {
+      "name": "file",
+      "params": {
+        "supportedExtensions": [".java", ".xml", ".yml", ".yaml", ".properties", ".sql", ".vue", ".ts", ".tsx", ".js", ".css", ".json", ".md"]
+      }
+    },
+    {
+      "name": "folder",
+      "params": {
+        "description": "提供整个文件夹的上下文"
+      }
+    },
+    {
+      "name": "docs",
+      "params": {
+        "description": "索引项目文档和规范文件",
+        "files": [
+          "AGENTS.md",
+          ".ai/backend/architecture.md",
+          ".ai/frontend/",
+          ".ai/database/"
+        ]
+      }
+    },
+    {
+      "name": "diff",
+      "params": {
+        "description": "提供当前 git diff 上下文"
+      }
+    },
+    {
+      "name": "codebase",
+      "params": {
+        "description": "检索整个代码库的相关代码"
+      }
+    }
+  ],
+
+  "docs": [
+    {
+      "title": "项目主规范",
+      "path": "AGENTS.md"
+    },
+    {
+      "title": "后端架构规范",
+      "path": ".ai/backend/architecture.md"
+    },
+    {
+      "title": "数据库规范",
+      "path": ".ai/database/"
+    },
+    {
+      "title": "前端规范",
+      "path": ".ai/frontend/"
+    }
+  ],
+
+  "slashCommands": [
+    {
+      "name": "review",
+      "description": "审查代码变更"
+    },
+    {
+      "name": "explain",
+      "description": "解释选中代码"
+    },
+    {
+      "name": "test",
+      "description": "生成单元测试"
+    },
+    {
+      "name": "commit",
+      "description": "生成规范的中文提交信息"
+    },
+    {
+      "name": "docs",
+      "description": "查看或搜索项目规范文档"
+    }
+  ],
+
+  "experimental": {
+    "useContextProviders": true,
+    "useActiveFileContext": true
+  },
+
+  "ui": {
+    "codeBlockTheme": "dark-plus",
+    "fontSize": 14
+  }
+}
